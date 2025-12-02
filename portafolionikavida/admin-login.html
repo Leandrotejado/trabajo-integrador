@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrador - Nikavida Tattoo</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="nika.jpg">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Oswald:wght@300;400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a0d13;
+            --secondary-dark: #2d1823;
+            --accent-pink: #d4608c;
+            --light-pink: #f0a6c7;
+            --text-light: #f5e6ed;
+            --gradient-pink: linear-gradient(135deg, #d4608c, #8b3a62);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a0d13 0%, #2d1823 50%, #1a0d13 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(45, 24, 35, 0.95), rgba(26, 13, 19, 0.98));
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-container h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2rem;
+            color: var(--accent-pink);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .login-container .subtitle {
+            text-align: center;
+            color: var(--light-pink);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-pink);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(26, 13, 19, 0.8);
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--gradient-pink);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 96, 140, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            color: #81c784;
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            color: #e57373;
+            display: block;
+        }
+
+        .warning {
+            text-align: center;
+            color: var(--light-pink);
+            opacity: 0.7;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 193, 7, 0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1><i class="fas fa-shield-alt"></i> Acceso Administrador</h1>
+        <p class="subtitle">Panel de Control del Estudio</p>
+        
+        <div id="messageAuth" class="message"></div>
+
+        <form id="loginForm" onsubmit="login(event)">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Usuario</label>
+                <input type="text" name="usuario" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Contraseña</label>
+                <input type="password" name="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i> Acceso restringido. Solo personal autorizado.
+        </div>
+    </div>
+
+    <script>
+        // Detectar la URL base automáticamente para PHP
+        const currentPath = window.location.pathname;
+        const pathParts = currentPath.split('/').filter(p => p);
+        pathParts.pop();
+        const basePath = pathParts.length > 0 ? '/' + pathParts.join('/') : '';
+        const API_BASE_URL = window.location.origin + basePath + '/api';
+        let adminToken = null;
+
+        // Verificar si hay token guardado
+        window.addEventListener('DOMContentLoaded', function() {
+            adminToken = localStorage.getItem('admin_token');
+            if (adminToken) {
+                verificarToken();
+            }
+        });
+
+        async function verificarToken() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/admin/verificar`, {
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    window.location.href = 'admin.html';
+                } else {
+                    localStorage.removeItem('admin_token');
+                    adminToken = null;
+                }
+            } catch (error) {
+                localStorage.removeItem('admin_token');
+                adminToken = null;
+            }
+        }
+
+        async function login(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const messageDiv = document.getElementById('messageAuth');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Iniciando sesión...';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/admin_login.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        usuario: form.usuario.value,
+                        password: form.password.value
+                    })
+                });
+
+                if (!response.ok) {
+                    let errorMessage = 'Error al iniciar sesión';
+                    try {
+                        const errorData = await response.json();
+                        errorMessage = errorData.error || errorMessage;
+                    } catch (e) {
+                        errorMessage = `Error ${response.status}: ${response.statusText}`;
+                    }
+                    mostrarMensaje('error', errorMessage);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Iniciar Sesión';
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (data.token && data.admin) {
+                    adminToken = data.token;
+                    localStorage.setItem('admin_token', adminToken);
+                    mostrarMensaje('success', 'Login exitoso. Redirigiendo...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                } else {
+                    mostrarMensaje('error', 'Error en la respuesta del servidor');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Iniciar Sesión';
+                }
+            } catch (error) {
+                console.error('Error en login:', error);
+                let errorMsg = 'Error de conexión. ';
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    errorMsg += 'No se puede conectar al servidor. Verifica que esté corriendo en http://localhost:3000';
+                } else {
+                    errorMsg += error.message;
+                }
+                mostrarMensaje('error', errorMsg);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Iniciar Sesión';
+            }
+        }
+
+        function mostrarMensaje(tipo, mensaje) {
+            const messageDiv = document.getElementById('messageAuth');
+            messageDiv.className = `message ${tipo}`;
+            messageDiv.textContent = mensaje;
+        }
+    </script>
+</body>
+</html>
+
+

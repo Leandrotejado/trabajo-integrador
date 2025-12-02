@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas y Presupuestos - Nikavida Tattoo</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="nika.jpg">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Oswald:wght@300;400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a0d13;
+            --secondary-dark: #2d1823;
+            --accent-pink: #d4608c;
+            --light-pink: #f0a6c7;
+            --text-light: #f5e6ed;
+            --gradient-pink: linear-gradient(135deg, #d4608c, #8b3a62);
+            --neon-pink: #ff69b4;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a0d13 0%, #2d1823 50%, #1a0d13 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .header h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 3rem;
+            color: var(--accent-pink);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9),
+                        0 0 25px var(--accent-pink),
+                        0 0 50px rgba(212, 96, 140, 0.6);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            color: var(--light-pink);
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-pink);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-pink);
+            transform: translateX(-5px);
+        }
+
+        /* Type Selection */
+        .type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .type-card {
+            background: linear-gradient(135deg, rgba(45, 24, 35, 0.95), rgba(26, 13, 19, 0.98));
+            border-radius: 25px;
+            padding: 3rem;
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4),
+                        0 0 30px rgba(212, 96, 140, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 96, 140, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 20px 60px rgba(212, 96, 140, 0.5);
+        }
+
+        .type-card.active {
+            background: var(--gradient-pink);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 40px rgba(212, 96, 140, 0.6);
+        }
+
+        .type-card i {
+            font-size: 4rem;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+        }
+
+        .type-card.active i {
+            color: white;
+        }
+
+        .type-card h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .type-card p {
+            color: var(--light-pink);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Form Container */
+        .form-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(45, 24, 35, 0.95), rgba(26, 13, 19, 0.98));
+            border-radius: 25px;
+            padding: 3rem;
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            animation: fadeInUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 96, 140, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .form-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-section h2 {
+            font-family: 'Bebas Neue', cursive;
+            color: var(--accent-pink);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-pink);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(26, 13, 19, 0.8);
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(212, 96, 140, 0.3);
+            background: rgba(26, 13, 19, 0.95);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            background: var(--gradient-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 5px 20px rgba(212, 96, 140, 0.4);
+        }
+
+        .form-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 96, 140, 0.6);
+        }
+
+        .form-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form-message.success {
+            background: rgba(52, 168, 83, 0.2);
+            border: 2px solid #34A853;
+            color: #34A853;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(234, 67, 53, 0.2);
+            border: 2px solid #EA4335;
+            color: #EA4335;
+            display: block;
+        }
+
+        /* Chat Section */
+        .chat-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(45, 24, 35, 0.95), rgba(26, 13, 19, 0.98));
+            border-radius: 25px;
+            padding: 0;
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-section.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid rgba(212, 96, 140, 0.3);
+            background: rgba(26, 13, 19, 0.8);
+        }
+
+        .chat-header h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            word-wrap: break-word;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message.cliente {
+            align-self: flex-end;
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        .message.artista {
+            align-self: flex-start;
+            background: rgba(212, 96, 140, 0.2);
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            color: var(--text-light);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .chat-input-container {
+            padding: 1.5rem;
+            border-top: 2px solid rgba(212, 96, 140, 0.3);
+            background: rgba(26, 13, 19, 0.8);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            background: rgba(26, 13, 19, 0.8);
+            border: 2px solid rgba(212, 96, 140, 0.3);
+            border-radius: 25px;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .chat-send-btn {
+            padding: 0.9rem 2rem;
+            background: var(--gradient-pink);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .type-selection {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <a href="index v3.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Volver al inicio
+        </a>
+
+        <div class="header">
+            <h1><i class="fas fa-comments"></i> Consultas y Presupuestos</h1>
+            <p>Elige cómo quieres contactarnos</p>
+        </div>
+
+        <!-- Type Selection -->
+        <div class="type-selection" id="typeSelection">
+            <div class="type-card" onclick="selectType('consulta')">
+                <i class="fas fa-question-circle"></i>
+                <h2>Consulta</h2>
+                <p>Haz una pregunta sobre tatuajes, cuidados, diseños o cualquier duda que tengas</p>
+            </div>
+            <div class="type-card" onclick="selectType('presupuesto')">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h2>Presupuesto</h2>
+                <p>Solicita un presupuesto personalizado con tus preferencias de fecha y horario</p>
+            </div>
+        </div>
+
+        <!-- Consulta Form -->
+        <div id="formConsulta" class="form-section">
+            <div class="form-content">
+                <h2><i class="fas fa-question-circle"></i> Nueva Consulta</h2>
+                <div id="messageConsulta" class="form-message"></div>
+                <form id="consultaForm" onsubmit="submitConsulta(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cliente_nombre_consulta">Nombre Completo *</label>
+                            <input type="text" id="cliente_nombre_consulta" name="cliente_nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente_telefono_consulta">Teléfono *</label>
+                            <input type="tel" id="cliente_telefono_consulta" name="cliente_telefono" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cliente_email_consulta">Email</label>
+                            <input type="email" id="cliente_email_consulta" name="cliente_email">
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente_instagram_consulta">Instagram</label>
+                            <input type="text" id="cliente_instagram_consulta" name="cliente_instagram" placeholder="@usuario">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto_consulta">Asunto</label>
+                        <input type="text" id="asunto_consulta" name="asunto" placeholder="Ej: Consulta sobre cuidados">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje_consulta">Tu Consulta *</label>
+                        <textarea id="mensaje_consulta" name="mensaje" required placeholder="Escribe tu consulta aquí..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit-btn">
+                        <i class="fas fa-paper-plane"></i> Enviar Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Presupuesto Form -->
+        <div id="formPresupuesto" class="form-section">
+            <div class="form-content">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Solicitar Presupuesto</h2>
+                <div id="messagePresupuesto" class="form-message"></div>
+                <form id="presupuestoForm" onsubmit="submitPresupuesto(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cliente_nombre_presupuesto">Nombre Completo *</label>
+                            <input type="text" id="cliente_nombre_presupuesto" name="cliente_nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente_telefono_presupuesto">Teléfono *</label>
+                            <input type="tel" id="cliente_telefono_presupuesto" name="cliente_telefono" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cliente_email_presupuesto">Email *</label>
+                            <input type="email" id="cliente_email_presupuesto" name="cliente_email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente_instagram_presupuesto">Instagram</label>
+                            <input type="text" id="cliente_instagram_presupuesto" name="cliente_instagram" placeholder="@usuario">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo_servicio_presupuesto">Tipo de Servicio</label>
+                            <select id="tipo_servicio_presupuesto" name="tipo_servicio">
+                                <option value="">Selecciona un servicio</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="zona_cuerpo_presupuesto">Zona del Cuerpo</label>
+                            <input type="text" id="zona_cuerpo_presupuesto" name="zona_cuerpo" placeholder="Ej: Brazo, pierna, espalda...">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dia_semana_presupuesto">Día de la Semana Preferido</label>
+                            <select id="dia_semana_presupuesto" name="dia_semana_preferido">
+                                <option value="">Cualquier día</option>
+                                <option value="lunes">Lunes</option>
+                                <option value="martes">Martes</option>
+                                <option value="miercoles">Miércoles</option>
+                                <option value="jueves">Jueves</option>
+                                <option value="viernes">Viernes</option>
+                                <option value="sabado">Sábado</option>
+                                <option value="domingo">Domingo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mes_preferido_presupuesto">Mes Preferido</label>
+                            <input type="text" id="mes_preferido_presupuesto" name="mes_preferido" placeholder="Ej: Enero, Febrero...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="horarios_preferidos_presupuesto">Horarios Preferidos</label>
+                        <input type="text" id="horarios_preferidos_presupuesto" name="horarios_preferidos" placeholder="Ej: Mañana (9-12), Tarde (15-18)...">
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion_presupuesto">Descripción Detallada del Tatuaje *</label>
+                        <textarea id="descripcion_presupuesto" name="descripcion_detallada" required placeholder="Describe detalladamente el diseño, estilo, referencias, colores, etc..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="referencia_imagen_presupuesto">URL de Imagen de Referencia (opcional)</label>
+                        <input type="url" id="referencia_imagen_presupuesto" name="referencia_imagen_url" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="form-submit-btn">
+                        <i class="fas fa-file-invoice-dollar"></i> Solicitar Presupuesto
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chatSection" class="chat-section">
+            <div class="chat-header">
+                <h3><i class="fas fa-comments"></i> Conversación</h3>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mensajes aparecerán aquí -->
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu mensaje..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+        let conversacionActualId = null;
+        let tipoActual = null;
+
+        // Crear partículas de fondo (simplificado)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 4 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'rgba(212, 96, 140, 0.3)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${5 + Math.random() * 5}s ease-in-out infinite`;
+                container.appendChild(particle);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            cargarServicios();
+        });
+
+        function selectType(type) {
+            tipoActual = type;
+            document.querySelectorAll('.type-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.type-card').classList.add('active');
+            
+            document.getElementById('typeSelection').style.display = 'none';
+            
+            if (type === 'consulta') {
+                document.getElementById('formConsulta').classList.add('active');
+            } else {
+                document.getElementById('formPresupuesto').classList.add('active');
+            }
+        }
+
+        async function cargarServicios() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/servicios`);
+                const servicios = await response.json();
+                const select = document.getElementById('tipo_servicio_presupuesto');
+                
+                servicios.forEach(servicio => {
+                    const option = document.createElement('option');
+                    option.value = servicio.id;
+                    option.textContent = servicio.nombre;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error cargando servicios:', error);
+            }
+        }
+
+        async function submitConsulta(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.form-submit-btn');
+            const messageDiv = document.getElementById('messageConsulta');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            
+            const formData = {
+                artista_id: 1,
+                cliente_nombre: form.cliente_nombre.value,
+                cliente_email: form.cliente_email.value || null,
+                cliente_telefono: form.cliente_telefono.value,
+                cliente_instagram: form.cliente_instagram.value || null,
+                tipo: 'consulta',
+                asunto: form.asunto.value || null,
+                primer_mensaje: form.mensaje.value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/conversaciones/nueva`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    conversacionActualId = data.conversacion_id;
+                    messageDiv.className = 'form-message success';
+                    messageDiv.textContent = '¡Consulta enviada! Ahora puedes chatear directamente.';
+                    form.style.display = 'none';
+                    iniciarChat(conversacionActualId);
+                } else {
+                    throw new Error(data.error || 'Error al enviar la consulta');
+                }
+            } catch (error) {
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = error.message || 'Error al enviar la consulta';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Consulta';
+            }
+        }
+
+        async function submitPresupuesto(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.form-submit-btn');
+            const messageDiv = document.getElementById('messagePresupuesto');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            
+            const formData = {
+                artista_id: 1,
+                cliente_nombre: form.cliente_nombre.value,
+                cliente_email: form.cliente_email.value,
+                cliente_telefono: form.cliente_telefono.value,
+                cliente_instagram: form.cliente_instagram.value || null,
+                tipo_servicio: form.tipo_servicio.value || null,
+                descripcion_detallada: form.descripcion_detallada.value,
+                zona_cuerpo: form.zona_cuerpo.value || null,
+                referencia_imagen_url: form.referencia_imagen_url.value || null,
+                dia_semana_preferido: form.dia_semana_preferido.value || null,
+                mes_preferido: form.mes_preferido.value || null,
+                horarios_preferidos: form.horarios_preferidos.value || null
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/solicitudes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Crear conversación para el presupuesto
+                    const convResponse = await fetch(`${API_BASE_URL}/conversaciones/nueva`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            artista_id: 1,
+                            cliente_nombre: form.cliente_nombre.value,
+                            cliente_email: form.cliente_email.value,
+                            cliente_telefono: form.cliente_telefono.value,
+                            cliente_instagram: form.cliente_instagram.value || null,
+                            tipo: 'presupuesto',
+                            asunto: 'Presupuesto solicitado',
+                            primer_mensaje: `He solicitado un presupuesto para: ${form.descripcion_detallada.value.substring(0, 100)}...`
+                        })
+                    });
+                    
+                    const convData = await convResponse.json();
+                    if (convResponse.ok) {
+                        conversacionActualId = convData.conversacion_id;
+                    }
+                    
+                    messageDiv.className = 'form-message success';
+                    messageDiv.textContent = '¡Solicitud de presupuesto enviada! Puedes chatear para coordinar detalles.';
+                    form.style.display = 'none';
+                    if (conversacionActualId) {
+                        iniciarChat(conversacionActualId);
+                    }
+                } else {
+                    throw new Error(data.error || 'Error al enviar la solicitud');
+                }
+            } catch (error) {
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = error.message || 'Error al enviar la solicitud';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-file-invoice-dollar"></i> Solicitar Presupuesto';
+            }
+        }
+
+        function iniciarChat(conversacionId) {
+            conversacionActualId = conversacionId;
+            document.getElementById('formConsulta').classList.remove('active');
+            document.getElementById('formPresupuesto').classList.remove('active');
+            document.getElementById('chatSection').classList.add('active');
+            cargarMensajes();
+            
+            // Auto-refresh cada 5 segundos
+            setInterval(cargarMensajes, 5000);
+        }
+
+        async function cargarMensajes() {
+            if (!conversacionActualId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/conversaciones/${conversacionActualId}/mensajes`);
+                const mensajes = await response.json();
+                
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '';
+                
+                mensajes.forEach(msg => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.enviado_por}`;
+                    messageDiv.innerHTML = `
+                        <div>${msg.mensaje}</div>
+                        <div class="message-time">${new Date(msg.creado_en).toLocaleString('es-AR')}</div>
+                    `;
+                    chatMessages.appendChild(messageDiv);
+                });
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } catch (error) {
+                console.error('Error cargando mensajes:', error);
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const mensaje = input.value.trim();
+            
+            if (!mensaje || !conversacionActualId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/conversaciones/${conversacionActualId}/mensajes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mensaje: mensaje,
+                        enviado_por: 'cliente'
+                    })
+                });
+                
+                if (response.ok) {
+                    input.value = '';
+                    cargarMensajes();
+                }
+            } catch (error) {
+                console.error('Error enviando mensaje:', error);
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
+
